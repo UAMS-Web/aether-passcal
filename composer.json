@@ -10,6 +10,7 @@
     ],
     "type": "statamic-addon",
     "homepage": "https://github.com/UAMS-Web/aether-passcal",
+    "license": "MIT",
     "authors": [
         {
             "name": "UAMS Web Services"
