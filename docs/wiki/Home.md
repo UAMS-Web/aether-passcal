@@ -1,17 +1,17 @@
-Replace this paragraph with what the add-on does and who it is for.
+Written against the unreleased `main` branch.
 
-This wiki holds the documentation: a walkthrough, task guides by role, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-passcal#readme) keeps an overview, the requirements and installation.
+Aether PassCal puts events from [PassCal](https://github.com/UAMS-Web/passcal), the UAMS calendar system, on a Statamic page through the `{{ passcal:events }}` tag. The events are fetched on the server, so the page does not depend on client JavaScript. It is for people who build templates on UAMS Statamic sites.
 
-The pages in this folder are skeletons, one per page shape the `github-wiki` skill describes. Copy each, fill it in, rename it for its subject, and keep Home, the sidebar and the footer listing the same pages under the same labels.
+This wiki holds the walkthrough, the filtering guide, the reference and troubleshooting. The [README](https://github.com/UAMS-Web/aether-passcal#readme) keeps an overview, the requirements and installation.
 
 ## Getting started
 
 - [Installation (README)](https://github.com/UAMS-Web/aether-passcal#installation): add the package to a Statamic install.
-- [Walkthrough](Walkthrough.md): a first use of the add-on, from nothing to a visible result.
+- [Your first events list](Walkthrough.md): from an installed add-on to events on a page.
 
 ## Guides
 
-- [Task guide](Task-guide.md): one task, the steps, and the reference it used.
+- [Filtering events](Filtering-events.md): show one group's, tag's or date range's events.
 
 ## Troubleshooting
 
@@ -19,7 +19,7 @@ The pages in this folder are skeletons, one per page shape the `github-wiki` ski
 
 ## Reference
 
-- [Reference](Reference.md): every setting, tag, command or permission of one area.
+- [Reference](Reference.md): the tag, its parameters and fields, and the settings.
 
 ## Project
 

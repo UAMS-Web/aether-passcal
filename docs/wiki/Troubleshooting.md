@@ -1,22 +1,27 @@
-Written against `main`, before the first release.
+Written against the unreleased `main` branch.
 
-One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
+One entry per symptom, as you meet it: the behavior, its cause, and the fix.
 
-- [A symptom as the reader meets it](#a-symptom-as-the-reader-meets-it)
-- [Fixed](#fixed)
+- [The list is empty](#the-list-is-empty)
+- [A new event does not show](#a-new-event-does-not-show)
+- [Filters after only_starred have no effect](#filters-after-only_starred-have-no-effect)
 
-## A symptom as the reader meets it
+## The list is empty
 
-The page does <what the reader sees>, and the log holds:
+The page shows what the template prints for `no_results`. The add-on writes no log entry for a failed request.
 
-```text
-local.ERROR: <the exact message>
-```
+**Cause:** the filters match no event, the site cannot reach `base_url`, or the instance answered with an error. An empty answer is cached for `cache_ttl` seconds.
 
-**Cause:** <why it happens.>
+**Fix:** remove the filters one at a time; check that the server can open `<base_url>/live/json/events`; then wait out the cache lifetime or run `php artisan cache:clear`.
 
-**Fix:** <what to change.>
+## A new event does not show
 
-## Fixed
+**Cause:** the list was cached before the event was published.
 
-Problems fixed in a release stay here, with the release that fixed them, instead of being deleted.
+**Fix:** wait for `cache_ttl` seconds (300 by default), or run `php artisan cache:clear`.
+
+## Filters after only_starred have no effect
+
+**Cause:** `only_starred` was passed a false value ([#11](https://github.com/UAMS-Web/aether-passcal/issues/11)).
+
+**Fix:** leave the parameter out when starred events should not be singled out.
