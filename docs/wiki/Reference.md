@@ -9,7 +9,7 @@ Written against v1.5.0.
 ## Example
 
 ```php
-// config/statamic-addon-template.php
+// config/aether-passcal.php
 return [
     'some_key' => 'value',
 ];

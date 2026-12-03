@@ -10,10 +10,10 @@ name: CI
 #
 # THE PIN. `uses:` names a release tag of the reusable workflow, never a branch, so a change to
 # the chain reaches this repository only when the tag here moves. Dependabot does not move it.
-# `mutate: false` because the template's `src/` holds no code a mutator changes: the chain's full
+# `mutate: false` because `src/` holds no code a mutator changes yet: the chain's full
 # mutation pass on a push to `main` would create no mutants and fail by design (measured:
-# `composer mutate -- --min=100` prints "0 Mutations for 0 Files created", exit 1). An add-on whose
-# `src/` has code deletes that input. With the input false the chain's `Chain result` job treats
+# `composer mutate -- --min=100` prints "0 Mutations for 0 Files created", exit 1). Delete that input once
+# `src/` has code. With the input false the chain's `Chain result` job treats
 # the skipped `mutate` job as success and still fails on any other skipped job.
 #
 # RUN_REMOTE_CI: budget kill-switch.
@@ -23,7 +23,7 @@ name: CI
 # `if: vars.RUN_REMOTE_CI != 'false'`: with the variable set to `false` the jobs report `skipped`
 # and consume no runner minutes; unset, or any other value, runs them as before. A skipped job
 # reports `Success`, so a green required check while the switch is off means nothing ran, not that
-# the code passed; `composer ci` is the gate then. The add-ons generated from this repository are
+# the code passed; `composer ci` is the gate then. This repository is
 # public, where minutes are free and nobody sets the variable, so the gate does nothing there.
 # `scripts/remote-ci-gate.test.mjs` fails when a job is added without it.
 #
