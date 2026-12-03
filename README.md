@@ -44,3 +44,7 @@ The events are fetched on the server and cached, so the page does not depend on 
 Developing against a host application is covered in [the development guide](docs/DEVELOPMENT.md), and the Packagist and Marketplace steps in [the submission checklist](docs/SUBMISSION.md). The gate is `composer ci`; `AGENTS.md` lists the commands.
 
 Decisions are recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
