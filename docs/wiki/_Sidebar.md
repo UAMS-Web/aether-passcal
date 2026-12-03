@@ -3,11 +3,11 @@
 **Getting started**
 
 - [Installation (README)](https://github.com/UAMS-Web/aether-passcal#installation)
-- [Walkthrough](Walkthrough.md)
+- [Your first events list](Walkthrough.md)
 
 **Guides**
 
-- [Task guide](Task-guide.md)
+- [Filtering events](Filtering-events.md)
 
 **Troubleshooting**
 
