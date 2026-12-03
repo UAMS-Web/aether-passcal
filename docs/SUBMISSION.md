@@ -1,6 +1,6 @@
 # Packagist and Marketplace submission checklist
 
-The real-world steps between a finished add-on and a listing on Packagist and the Statamic Marketplace. Copy this page into the add-on, strike the steps that do not apply, and record each step's outcome and date in the add-on's issue, not here.
+The real-world steps between a finished add-on and a listing on Packagist and the Statamic Marketplace. Strike the steps that do not apply, and record each step's outcome and date in the add-on's issue, not here.
 
 Each step is marked **Person** when it needs someone with an account, or **Repo** when it is a change in the repository.
 
@@ -26,7 +26,7 @@ Statamic's [submission guidelines](https://statamic.com/marketplace/submission-g
 
 8. **Person.** Create a statamic.com seller account (`https://statamic.com/creator/begin`). Decide whether it is personal or institutional before creating it.
 9. **Person.** Bank details: the guide ties these to charging for an add-on, so a free listing is expected not to need them. Unverified.
-10. **Person.** In the seller dashboard, create a product linked to the Packagist package, with a price, a description, and screenshots. The guidelines' Rule 10 accepts a usage example instead of screenshots, which the README's quick start can give. Products start as drafts and can be previewed before publishing.
+10. **Person.** In the seller dashboard, create a product linked to the Packagist package, with a price, a description, and screenshots. The guidelines' Rule 10 accepts a usage example instead of screenshots, which a README quick start can give once the tag is in. Products start as drafts and can be previewed before publishing.
 11. **Person.** Publish the product only when the operator says so. Once published, the add-on appears on the Marketplace and in the Control Panel's Addons area.
 
 ## Unverified

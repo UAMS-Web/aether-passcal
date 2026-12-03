@@ -29,7 +29,7 @@ Closes #
 
 ## Files
 
-<!-- - **edit** [`path/to/file.php`](https://github.com/UAMS-Web/<this-repository>/blob/<branch>/path/to/file.php): reason. -->
+<!-- - **edit** [`path/to/file.php`](https://github.com/UAMS-Web/aether-passcal/blob/<branch>/path/to/file.php): reason. -->
 
 ## Verification
 
