@@ -35,3 +35,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Keeping the package under `packages/` in the PassCal repository: it would stay outside static analysis there. Keeping the `passcal/statamic-passcal` name and the `proprietary` license: the other add-ons are on the `uams-web` vendor and are MIT (Josh, 2026-12-03).
 
 **Companion.** `UAMS-Web/passcal#59` (removal there) and `UAMS-Web/aether-passcal#7` (move here).
+
+## 2026-12-03: The config key is `aether-passcal` (UAMS-Web/aether-passcal#7)
+
+**Decision.** The settings are `config/aether-passcal.php`, read as `aether-passcal.*` and published under the `aether-passcal-config` tag. The package used `statamic-passcal` before the move. The `{{ passcal:events }}` tag handle, the setting names and the environment variables are unchanged.
+
+**Why.** The key matches the package slug, as in the other add-ons, and Statamic merges and publishes that file itself. No site requires the package yet, so the rename breaks nothing; after the first release it would.
+
+**Rejected.** Keeping `statamic-passcal`: it names the old package. Using `passcal`: it differs from the convention the other add-ons follow.
+
+**Companion.** `UAMS-Web/aether-passcal#7`.

@@ -2,8 +2,6 @@
 
 PassCal events on UAMS Statamic sites through a server-rendered tag. [PassCal](https://github.com/UAMS-Web/passcal) is the UAMS calendar system. The add-on is part of the Aether ecosystem and lives under the `UAMSWeb\Aether\Passcal` namespace.
 
-This repository is the skeleton: it boots as a Statamic add-on and holds no feature code yet. The tag moves in from the PassCal repository in [UAMS-Web/aether-passcal#7](https://github.com/UAMS-Web/aether-passcal/issues/7).
-
 ## Requirements
 
 - PHP 8.4 or later
@@ -22,6 +20,24 @@ The service provider is discovered through `extra.laravel.providers`. To publish
 ```bash
 php artisan vendor:publish --tag=aether-passcal-config
 ```
+
+## Usage
+
+```antlers
+{{ passcal:events group="Get Healthy UAMS" max="5" }}
+    {{ events }}
+        {{ title | sanitize }}: {{ date }} {{ date_time }}
+    {{ /events }}
+    {{ if no_results }}No upcoming events.{{ /if }}
+{{ /passcal:events }}
+```
+
+The events are fetched on the server and cached, so the page does not depend on client JavaScript. A request that fails renders no results. The parameters map to PassCal's feed filters: `group`, `tag`, `tag_mode`, `category`, `audience`, `start_date`, `end_date`, `only_starred`, `search` and `max`.
+
+| Setting | Environment variable | Default |
+| --- | --- | --- |
+| `base_url` | `PASSCAL_BASE_URL` | `https://calendar.uams.edu` |
+| `cache_ttl` (seconds) | `PASSCAL_CACHE_TTL` | `300` |
 
 ## Development
 

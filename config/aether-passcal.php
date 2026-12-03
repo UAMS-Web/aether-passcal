@@ -2,28 +2,12 @@
 
 declare(strict_types=1);
 
-/*
-|--------------------------------------------------------------------------
-| Add-on configuration
-|--------------------------------------------------------------------------
-|
-| Statamic merges this file into the application's config under the add-on's
-| slug (the package name without its vendor: `aether-passcal`), so
-| `config('aether-passcal.some_key')` reads it. The host publishes it
-| to its own `config/` directory with:
-|
-|     php artisan vendor:publish --tag=aether-passcal-config
-|
-| Delete this file, and the config test in `tests/Integration/ServiceProviderTest.php`, if the
-| add-on has no settings.
-|
-| Give every setting a comment saying what it does and which values it takes,
-| and a default that is safe to leave unset.
-|
-*/
-
 return [
 
-    // 'some_key' => 'default',
+    // Base URL of the PassCal instance.
+    'base_url' => env('PASSCAL_BASE_URL', 'https://calendar.uams.edu'),
+
+    // Seconds to cache fetched events server-side.
+    'cache_ttl' => env('PASSCAL_CACHE_TTL', 300),
 
 ];
