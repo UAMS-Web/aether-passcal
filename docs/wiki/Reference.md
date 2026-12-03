@@ -1,4 +1,4 @@
-Written against v1.5.0.
+Written against `main`, before the first release.
 
 <What this area is for.>
 

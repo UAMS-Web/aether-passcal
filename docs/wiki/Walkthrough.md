@@ -1,4 +1,4 @@
-Written against v1.5.0.
+Written against `main`, before the first release.
 
 By the end of this page you will have <what the reader will have>. Replace this sentence with it, then the steps below.
 

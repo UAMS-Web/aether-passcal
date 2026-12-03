@@ -8,7 +8,7 @@ declare(strict_types=1);
 |--------------------------------------------------------------------------
 |
 | Statamic merges this file into the application's config under the add-on's
-| handle (the package name without its vendor: `aether-passcal`), so
+| slug (the package name without its vendor: `aether-passcal`), so
 | `config('aether-passcal.some_key')` reads it. The host publishes it
 | to its own `config/` directory with:
 |

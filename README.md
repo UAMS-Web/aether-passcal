@@ -2,7 +2,7 @@
 
 PassCal events on UAMS Statamic sites through a server-rendered tag. [PassCal](https://github.com/UAMS-Web/passcal) is the UAMS calendar system. The add-on is part of the Aether ecosystem and lives under the `UAMSWeb\Aether\Passcal` namespace.
 
-This repository is the skeleton: it boots as a Statamic add-on and holds no feature code yet. The tag moves in from the PassCal repository in [UAMS-Web/passcal#59](https://github.com/UAMS-Web/passcal/issues/59).
+This repository is the skeleton: it boots as a Statamic add-on and holds no feature code yet. The tag moves in from the PassCal repository in [UAMS-Web/aether-passcal#7](https://github.com/UAMS-Web/aether-passcal/issues/7).
 
 ## Requirements
 

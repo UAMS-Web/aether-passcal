@@ -30,8 +30,8 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 
 **Decision.** `uams-web/aether-passcal` holds the Statamic add-on that puts PassCal events on a site, under the namespace `UAMSWeb\Aether\Passcal`. It moves out of `UAMS-Web/passcal`, is published on the `uams-web` vendor like every other add-on, and is to be MIT licensed. It started from the organization's add-on template.
 
-**Why.** The PassCal application never loads the package: it does not require `statamic/cms`, so PHPStan cannot resolve the Statamic base classes there and the package was left out of analysis. In its own repository the whole package is covered by PHPStan, Pest and the shared CI.
+**Why.** The PassCal application never loads the package: it does not require `statamic/cms`, so PHPStan cannot resolve the Statamic base classes there and the package was left out of analysis. In its own repository the whole package will be covered by PHPStan, Pest and the shared CI.
 
 **Rejected.** Keeping the package under `packages/` in the PassCal repository: it would stay outside static analysis there. Keeping the `passcal/statamic-passcal` name and the `proprietary` license: the other add-ons are on the `uams-web` vendor and are MIT (Josh, 2026-12-03).
 
-**Companion.** `UAMS-Web/passcal#59`.
+**Companion.** `UAMS-Web/passcal#59` (removal there) and `UAMS-Web/aether-passcal#7` (move here).
