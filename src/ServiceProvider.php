@@ -10,9 +10,8 @@ use Statamic\Providers\AddonServiceProvider;
  * Service provider for the add-on.
  *
  * The host application discovers it through `extra.laravel.providers` in
- * `composer.json`. Register the add-on's tags, fieldtypes, listeners, routes and
- * the like here, using the properties `AddonServiceProvider` documents, or in
- * `bootAddon()` for anything that needs Statamic booted first.
+ * `composer.json`. Statamic registers the tags under `src/Tags` and merges and
+ * publishes `config/aether-passcal.php` on its own.
  */
 class ServiceProvider extends AddonServiceProvider
 {

@@ -47,7 +47,7 @@ Skills: [`code-quality`](.claude/skills/code-quality/SKILL.md), [`decision-log`]
 
 ## About this repository
 
-The PassCal Statamic add-on (`uams-web/aether-passcal`, namespace `UAMSWeb\Aether\Passcal`): PassCal events on a UAMS Statamic site through a server-rendered tag. The package code moves in from `UAMS-Web/passcal` (UAMS-Web/aether-passcal#7); until then it is a skeleton. It is a Composer library with no `artisan`, `.env`, database or front end of its own; a host application boots it through `extra.laravel.providers`. The `statamic-package-conventions` skill covers what that changes.
+The PassCal Statamic add-on (`uams-web/aether-passcal`, namespace `UAMSWeb\Aether\Passcal`): PassCal events on a UAMS Statamic site through a server-rendered tag. It is a Composer library with no `artisan`, `.env`, database or front end of its own; a host application boots it through `extra.laravel.providers`. The `statamic-package-conventions` skill covers what that changes.
 
 ### Commands
 
