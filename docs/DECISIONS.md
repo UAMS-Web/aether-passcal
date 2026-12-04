@@ -55,3 +55,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Leaving it to each template: one omitted modifier exposes the site. Encoding the HTML fields too: descriptions and contact details lose their formatting.
 
 **Companion.** `UAMS-Web/aether-passcal#7`.
+
+## 2026-12-03: The add-on ships no Control Panel assets (#8)
+
+**Decision.** The Vite sources, the committed build, the provider's `$vite` property, the `Built assets` job and the test pinning them are removed.
+
+**Why.** The add-on is a server-rendered tag and registers nothing in the Control Panel; the built files were the template's empty entry points.
+
+**Rejected.** Narrowing the `@pest-mutate-ignore` marker on `$vite`: it keeps a build, a job and npm dependencies for empty files.
+
+**Companion.** `UAMS-Web/aether-passcal#8`.
