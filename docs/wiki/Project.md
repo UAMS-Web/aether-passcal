@@ -1,4 +1,4 @@
-Written against the unreleased `main` branch.
+Written against v0.1.0.
 
 Where the add-on is developed and how to report a problem.
 

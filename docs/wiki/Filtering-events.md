@@ -1,4 +1,4 @@
-Written against the unreleased `main` branch.
+Written against v0.1.0.
 
 A page should list only some events: one group's, those with a tag, or those in a date range.
 

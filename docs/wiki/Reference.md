@@ -1,4 +1,4 @@
-Written against the unreleased `main` branch.
+Written against v0.1.0.
 
 The `{{ passcal:events }}` tag and the add-on's settings.
 

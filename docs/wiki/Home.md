@@ -1,4 +1,4 @@
-Written against the unreleased `main` branch.
+Written against v0.1.0.
 
 Aether PassCal puts events from [PassCal](https://github.com/UAMS-Web/passcal), the UAMS calendar system, on a Statamic page through the `{{ passcal:events }}` tag. The events are fetched on the server, so the page does not depend on client JavaScript. It is for people who build templates on UAMS Statamic sites.
 
