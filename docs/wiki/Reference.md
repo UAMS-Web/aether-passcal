@@ -39,6 +39,7 @@ Inside the `events` loop, among the fields the feed sends:
 | `location` | Where it is held; print it with `sanitize` |
 | `date` | The day, such as `June 12`; markup surrounds the year when it is not the current one |
 | `date_time` | The time range; empty for an all-day event |
+| `thumbnail_html` | The image markup for the event's thumbnail; print it without a modifier |
 
 ## Settings
 

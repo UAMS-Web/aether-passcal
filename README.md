@@ -32,7 +32,7 @@ php artisan vendor:publish --tag=aether-passcal-config
 {{ /passcal:events }}
 ```
 
-The events are fetched on the server and cached, so the page does not depend on client JavaScript. A request that fails renders no results. Fields arrive ready to print: `date`, `repeats_until`, `description`, `contact_info` and `online_instructions` keep an allowlist of HTML, `url`, `online_url` and `thumbnail` are empty unless they are web addresses, and everything else is encoded. The parameters map to PassCal's feed filters: `group`, `tag`, `tag_mode`, `category`, `audience`, `start_date`, `end_date`, `only_starred`, `search` and `max`.
+The events are fetched on the server and cached, so the page does not depend on client JavaScript. A request that fails renders no results. Fields arrive ready to print: `date`, `repeats_until`, `description`, `contact_info` and `online_instructions` keep an allowlist of HTML, `url`, `online_url` and `thumbnail` are empty unless they are web addresses, and everything else is encoded. Print the feed's thumbnail markup with `{{ thumbnail_html }}`; a template cannot use its feed name, `thumbnail:html`, because Antlers reads the colon as a path. The parameters map to PassCal's feed filters: `group`, `tag`, `tag_mode`, `category`, `audience`, `start_date`, `end_date`, `only_starred`, `search` and `max`.
 
 | Setting | Environment variable | Default |
 | --- | --- | --- |

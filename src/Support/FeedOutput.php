@@ -14,7 +14,8 @@ use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
  * PassCal supplied. Every string is therefore made safe here: HTML fields keep
  * an allowlist of markup, address fields keep only web addresses, and all other
  * text is encoded. Existing entities are left alone, because the feed holds
- * some already.
+ * some already. The thumbnail markup is also given as `thumbnail_html`, because
+ * a template cannot name the feed's `thumbnail:html`.
  */
 final class FeedOutput
 {
@@ -103,6 +104,11 @@ final class FeedOutput
                 is_string($value) && in_array($field, self::URL_FIELDS, true) => $this->address($value),
                 default => $this->text($value),
             };
+        }
+
+        // Antlers reads a colon as a path, so give the markup a name it can print
+        if (array_key_exists('thumbnail:html', $clean)) {
+            $clean['thumbnail_html'] = $clean['thumbnail:html'];
         }
 
         return $clean;
