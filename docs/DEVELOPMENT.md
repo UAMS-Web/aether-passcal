@@ -52,10 +52,6 @@ php artisan tinker --execute='echo \Statamic\Facades\Addon::all()->map->package(
 
 Then request `/cp/addons` as a super user, in a browser or in process, and confirm the page lists the add-on with the version of the checked-out branch.
 
-## Control Panel assets
-
-`npm run build` writes the production build to `resources/dist`, which is committed. In the host, `php artisan vendor:publish --tag=aether-passcal --force` copies `resources/dist/build` to `public/vendor/aether-passcal/build`, and `statamic:install` does the same after a `composer update`. After publishing, the `/cp/addons` page references the built `cp-<hash>.js` and `cp-<hash>.css` under `/vendor/aether-passcal/build/assets/`. `npm ci` needs `vendor/statamic/cms`, because `@statamic/cms` is a `file:` link into it, so run `composer install` first.
-
 ## Editions can be added later
 
 An add-on declares no editions by default. Whether it can gain `["free", "pro"]` after a public tag without disturbing installs was measured in a host by pointing the path repository at a copy of an add-on without editions and then at one with `extra.statamic.editions` set to `["free", "pro"]`, each followed by `composer update` and a read of `Addon::get('<package>')`.
