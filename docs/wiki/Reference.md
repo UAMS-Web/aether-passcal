@@ -15,7 +15,7 @@ Each filled parameter is passed to PassCal's event feed. An empty one is left ou
 | `audience` | Events for this audience | Every audience |
 | `start_date` | Events from this date: a date, or a relative one such as `+1 week` | Today (Central time) |
 | `end_date` | Events that start up to the end of this date | No end |
-| `only_starred` | `"true"` keeps starred events; see [#11](https://github.com/UAMS-Web/aether-passcal/issues/11) before passing another value | Starred or not |
+| `only_starred` | `"true"` keeps starred events; `"false"` is the same as leaving it out | Starred or not |
 | `search` | Events whose title or description contains the text | No search |
 | `max` | The most events to return, up to 1000 | 100 |
 

@@ -47,10 +47,12 @@ class Passcal extends Tags
      */
     public function events(): array
     {
-        // Turn each filled parameter into a `name/value` pair of URL segments
+        // Turn each filled parameter into a `name/value` pair of URL segments. A
+        // false one is left out: as a string it is empty, and PassCal drops empty
+        // segments, which would pair the names and values after it wrongly.
         $segments = [];
         foreach (self::FILTER_PARAMS as $param) {
-            if (filled($value = $this->params->get($param))) {
+            if (($value = $this->params->get($param)) !== false && filled($value)) {
                 /** @var scalar|\Stringable $value */
                 $segments[] = rawurlencode($param).'/'.rawurlencode((string) $value);
             }
