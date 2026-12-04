@@ -7,6 +7,7 @@ namespace UAMSWeb\Aether\Passcal\Tags;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Statamic\Tags\Tags;
+use UAMSWeb\Aether\Passcal\Support\FeedOutput;
 
 /**
  * `{{ passcal:events }}`: server-rendered PassCal events.
@@ -17,8 +18,10 @@ use Statamic\Tags\Tags;
  * Usage:
  *
  *     {{ passcal:events group="Get Healthy UAMS" max="5" }}
- *         {{ events }}{{ title | sanitize }}: {{ date }} {{ date_time }}{{ /events }}
+ *         {{ events }}{{ title }}: {{ date }} {{ date_time }}{{ /events }}
  *     {{ /passcal:events }}
+ *
+ * The fields arrive ready to print (see FeedOutput).
  *
  * The parameters map to PassCal's feed filters: group, tag, tag_mode, category,
  * audience, start_date, end_date, only_starred, search and max.
@@ -40,7 +43,7 @@ class Passcal extends Tags
      *
      * A failed request yields an empty list, as the JavaScript widget does.
      *
-     * @return array{events: mixed, no_results: bool} The decoded feed, and whether it is empty.
+     * @return array{events: array<array-key, mixed>, no_results: bool} The events, safe to print, and whether there are none.
      */
     public function events(): array
     {
@@ -63,11 +66,11 @@ class Passcal extends Tags
         /** @var int|string|null $ttl */
         $ttl = config('aether-passcal.cache_ttl', 300);
         $events = Cache::remember(
-            'aether-passcal:'.md5($url),
+            'aether-passcal:safe:'.md5($url),
             (int) $ttl,
-            function () use ($url): mixed {
+            function () use ($url): array {
                 try {
-                    return Http::timeout(10)->get($url)->throw()->json() ?? [];
+                    return (new FeedOutput)->events(Http::timeout(10)->get($url)->throw()->json());
                 } catch (\Throwable) {
                     return [];
                 }

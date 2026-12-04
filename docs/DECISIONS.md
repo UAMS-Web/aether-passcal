@@ -45,3 +45,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Keeping `statamic-passcal`: it names the old package. Using `passcal`: it differs from the convention the other add-ons follow.
 
 **Companion.** `UAMS-Web/aether-passcal#7`.
+
+## 2026-12-03: The tag hands templates fields that are safe to print
+
+**Decision.** Every string of the feed is encoded, without encoding an existing entity again. `date`, `repeats_until`, `thumbnail:html`, `description`, `contact_info` and `online_instructions` pass through an allowlist of HTML with `symfony/html-sanitizer`, which is a runtime dependency; only the first three, whose markup PassCal builds, keep `class`. A field is read to 100,000 bytes. `url`, `online_url` and `thumbnail` are empty unless they hold an `http` or `https` address.
+
+**Why.** Antlers prints a variable as it is, and the feed carries text supplied by visitors of PassCal.
+
+**Rejected.** Leaving it to each template: one omitted modifier exposes the site. Encoding the HTML fields too: descriptions and contact details lose their formatting.
+
+**Companion.** `UAMS-Web/aether-passcal#7`.

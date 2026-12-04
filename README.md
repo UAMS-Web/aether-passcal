@@ -26,13 +26,13 @@ php artisan vendor:publish --tag=aether-passcal-config
 ```antlers
 {{ passcal:events group="Get Healthy UAMS" max="5" }}
     {{ events }}
-        {{ title | sanitize }}: {{ date }} {{ date_time }}
+        <a href="{{ url }}">{{ title }}</a>: {{ date }} {{ date_time }}
     {{ /events }}
     {{ if no_results }}No upcoming events.{{ /if }}
 {{ /passcal:events }}
 ```
 
-The events are fetched on the server and cached, so the page does not depend on client JavaScript. A request that fails renders no results. The parameters map to PassCal's feed filters: `group`, `tag`, `tag_mode`, `category`, `audience`, `start_date`, `end_date`, `only_starred`, `search` and `max`.
+The events are fetched on the server and cached, so the page does not depend on client JavaScript. A request that fails renders no results. Fields arrive ready to print: `date`, `repeats_until`, `description`, `contact_info` and `online_instructions` keep an allowlist of HTML, `url`, `online_url` and `thumbnail` are empty unless they are web addresses, and everything else is encoded. The parameters map to PassCal's feed filters: `group`, `tag`, `tag_mode`, `category`, `audience`, `start_date`, `end_date`, `only_starred`, `search` and `max`.
 
 | Setting | Environment variable | Default |
 | --- | --- | --- |

@@ -58,7 +58,8 @@
     ],
     "require": {
         "php": "^8.4",
-        "statamic/cms": "^6.35"
+        "statamic/cms": "^6.35",
+        "symfony/html-sanitizer": "^7.4.24 || ^8.1.12"
     },
     "require-dev": {
         "cweagans/composer-patches": "^2.0",

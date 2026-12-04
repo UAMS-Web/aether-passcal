@@ -141,8 +141,8 @@ it('keeps a separate cache entry per feed URL, under the aether-passcal prefix',
 
     // Expect one entry for each URL
     Http::assertSentCount(2);
-    expect(Cache::get('aether-passcal:'.md5('https://calendar.uams.edu/live/json/events')))->toBe([['title' => 'One']])
-        ->and(Cache::has('aether-passcal:'.md5('https://calendar.uams.edu/live/json/events/tag/x')))->toBeTrue();
+    expect(Cache::get('aether-passcal:safe:'.md5('https://calendar.uams.edu/live/json/events')))->toBe([['title' => 'One']])
+        ->and(Cache::has('aether-passcal:safe:'.md5('https://calendar.uams.edu/live/json/events/tag/x')))->toBeTrue();
 });
 
 it('renders no results when the feed cannot be read', function (Closure $fake): void {
@@ -160,4 +160,34 @@ it('renders no results for an empty feed', function (): void {
     Http::fake(['*' => Http::response([])]);
 
     expect(renderPasscal())->toBe('none');
+});
+
+it('prints the fields safely from the first response and from the cache', function (): void {
+    // Text with markup and with template syntax, a date with its year, and a script address
+    Http::fake(['*' => Http::response([[
+        'title' => '<i>{{ 1 + 1 }}</i>',
+        'date' => 'May 1<span class="lw_date_year">, 2027</span>',
+        'url' => 'javascript:alert(1)',
+    ]])]);
+    $template = '{{ passcal:events }}{{ events }}{{ title }}|{{ date }}|{{ url }}{{ /events }}{{ /passcal:events }}';
+    $expected = '&lt;i&gt;{{ 1 + 1 }}&lt;/i&gt;|May 1<span class="lw_date_year">, 2027</span>|';
+
+    // Expect the same safe output twice, from one request
+    expect(renderPasscal($template))->toBe($expected)
+        ->and(renderPasscal($template))->toBe($expected);
+    Http::assertSentCount(1);
+});
+
+it('renders no results for a response that is not a list', function (): void {
+    Http::fake(['*' => Http::response('"text"')]);
+
+    expect(renderPasscal())->toBe('none');
+});
+
+it('never prints an entry cached before the fields were prepared', function (): void {
+    // An unprepared entry under the key the add-on used before
+    Cache::put('aether-passcal:'.md5('https://calendar.uams.edu/live/json/events'), [['title' => '<b>old</b>']], 300);
+    Http::fake(['*' => Http::response([['title' => 'new']])]);
+
+    expect(renderPasscal())->toBe('[new]');
 });
