@@ -122,3 +122,14 @@ it('encodes the spaces of an image address', function (): void {
     expect(preparedField('thumbnail', 'https://x.test/My Photo.jpg'))->toBe('https://x.test/My%20Photo.jpg')
         ->and(preparedField('url', 'https://x.test/ onmouseover=x'))->toBe('https://x.test/%20onmouseover=x');
 });
+
+it('takes thumbnail_html from the thumbnail markup, never from a field of that name', function (): void {
+    /** @var array{0: array<string, mixed>, 1: array<string, mixed>} $events */
+    $events = (new FeedOutput)->events([
+        ['thumbnail_html' => '<b>x</b>', 'thumbnail:html' => '<img src="/a.jpg">'],
+        ['title' => 'none'],
+    ]);
+
+    expect($events[0]['thumbnail_html'])->toBe('<img src="/a.jpg" />')
+        ->and($events[1])->not->toHaveKey('thumbnail_html');
+});

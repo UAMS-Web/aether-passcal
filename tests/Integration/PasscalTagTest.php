@@ -209,3 +209,11 @@ it('still passes a zero on', function (): void {
 
     Http::assertSent(fn (Request $request): bool => str_ends_with($request->url(), '/events/max/0'));
 });
+
+it('prints the thumbnail markup under a name a template can use', function (): void {
+    // Antlers reads the colon in the feed's own name as a path
+    Http::fake(['*' => Http::response([['thumbnail:html' => '<img src="https://x.test/a.jpg" onerror="x()">']])]);
+
+    expect(renderPasscal('{{ passcal:events }}{{ events }}{{ thumbnail_html }}{{ /events }}{{ /passcal:events }}'))
+        ->toBe('<img src="https://x.test/a.jpg" />');
+});
