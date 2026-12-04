@@ -191,3 +191,21 @@ it('never prints an entry cached before the fields were prepared', function (): 
 
     expect(renderPasscal())->toBe('[new]');
 });
+
+it('leaves a false parameter out, so the filters after it keep their names', function (): void {
+    Http::fake(['*' => Http::response([])]);
+
+    // Statamic hands the tag a boolean for the word "false"
+    renderPasscal('{{ passcal:events only_starred="false" search="flu" max="5" }}{{ /passcal:events }}');
+
+    Http::assertSent(fn (Request $request): bool => $request->url() === 'https://calendar.uams.edu/live/json/events/search/flu/max/5');
+});
+
+it('still passes a zero on', function (): void {
+    Http::fake(['*' => Http::response([])]);
+
+    // Zero is a value, unlike false
+    Antlers::parse('{{ passcal:events :max="limit" }}{{ /passcal:events }}', ['limit' => 0], true)->__toString();
+
+    Http::assertSent(fn (Request $request): bool => str_ends_with($request->url(), '/events/max/0'));
+});

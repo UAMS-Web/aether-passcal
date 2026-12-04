@@ -17,8 +17,6 @@ A page should list only some events: one group's, those with a tag, or those in 
 
 2. Load the page. It lists up to three of that group's events, starting a week from today.
 
-**Warning:** leave `only_starred` out unless it is `"true"`. A false value shifts the filters after it ([#11](https://github.com/UAMS-Web/aether-passcal/issues/11)).
-
 ## Reference
 
 - [Reference](Reference.md#parameters): every parameter and what it matches.
