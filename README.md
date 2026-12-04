@@ -9,10 +9,10 @@ PassCal events on UAMS Statamic sites through a server-rendered tag. [PassCal](h
 
 ## Installation
 
-No release is tagged yet. Once one is, check the [requirements](#requirements) first, then:
+Check the [requirements](#requirements) first, then:
 
 ```bash
-composer require uams-web/aether-passcal
+composer require uams-web/aether-passcal:^0.1
 ```
 
 The service provider is discovered through `extra.laravel.providers`. To publish the configuration file:
@@ -44,6 +44,10 @@ The events are fetched on the server and cached, so the page does not depend on 
 Developing against a host application is covered in [the development guide](docs/DEVELOPMENT.md), and the Packagist and Marketplace steps in [the submission checklist](docs/SUBMISSION.md). The gate is `composer ci`; `AGENTS.md` lists the commands.
 
 Decisions are recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+## Support
+
+Report a problem or ask a question in the [issue tracker](https://github.com/UAMS-Web/aether-passcal/issues). Report a security problem privately, through [the security advisory form](https://github.com/UAMS-Web/aether-passcal/security/advisories/new). Changes are listed on the [releases page](https://github.com/UAMS-Web/aether-passcal/releases).
 
 ## License
 

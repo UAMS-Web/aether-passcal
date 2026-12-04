@@ -1,4 +1,4 @@
-Written against the unreleased `main` branch.
+Written against v0.1.0.
 
 By the end of this page, a template lists upcoming PassCal events, each linked to its page on the calendar.
 
