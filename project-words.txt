@@ -10,6 +10,8 @@
 # `phpcs` and `phpversion` are the tool and the PHP function the same ci-reusable.yml names (the phpcs job and
 # its inputs, the coverage steps), and `strtolower` is the PHP function inside the Pest mutator name
 # `UnwrapStrtolower` that the pcov-setup skill quotes (UAMS-Web/uams-claude-skills#839).
+# `passcal` is this repository's own name that cannot be reworded: the PassCal calendar service, the
+# `uams-web/aether-passcal` package, the `UAMSWeb\Aether\Passcal` namespace and the `passcal:events` tag.
 ampcode
 cntrl
 esac
@@ -23,6 +25,7 @@ laravel
 Livewire
 multisite
 Packagist
+passcal
 PATHEXT
 PCOV
 perfile
