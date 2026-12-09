@@ -1,5 +1,3 @@
-Written against v0.1.0.
-
 By the end of this page, a template lists upcoming PassCal events, each linked to its page on the calendar.
 
 It assumes the add-on is installed (see [Installation (README)](https://github.com/UAMS-Web/aether-passcal#installation)) in a site that can reach the PassCal instance.

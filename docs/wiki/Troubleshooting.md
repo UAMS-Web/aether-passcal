@@ -1,5 +1,3 @@
-Written against v0.1.0.
-
 One entry per symptom, as you meet it: the behavior, its cause, and the fix.
 
 - [The list is empty](#the-list-is-empty)
