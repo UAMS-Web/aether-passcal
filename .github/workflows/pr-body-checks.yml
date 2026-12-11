@@ -48,7 +48,7 @@ permissions: {}
 jobs:
   checks:
     if: vars.RUN_REMOTE_CI != 'false'
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/pr-body-checks.yml@29865bddda4c1e5ad6ba59138a9e5dde6593cedd # v0.20.0
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/pr-body-checks.yml@bb0de0e38a5aa47cd89be5b91d6615db04c0f84d # v0.28.1
     permissions:
       contents: read
       pull-requests: read
