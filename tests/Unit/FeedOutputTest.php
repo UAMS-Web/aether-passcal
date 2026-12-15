@@ -133,3 +133,47 @@ it('takes thumbnail_html from the thumbnail markup, never from a field of that n
     expect($events[0]['thumbnail_html'])->toBe('<img src="/a.jpg" />')
         ->and($events[1])->not->toHaveKey('thumbnail_html');
 });
+
+it('keeps the name of an image map, which links its areas, in both kinds of field', function (string $field): void {
+    expect(preparedField($field, '<map name="m1"><area href="/a"></map>'))
+        ->toBe('<map name="m1"><area href="/a" /></map>');
+})->with(['description', 'date']);
+
+/**
+ * One field of one event, after preparation, with the parser's own tree-error warnings set aside.
+ *
+ * A table cell or row with no table around it makes the sanitizer's DOM parser report a tree error,
+ * which the sanitizer itself silences; the test runner's handler would list it as a warning.
+ *
+ * @param  string  $field  The feed's name for the field.
+ * @param  mixed  $value  What the feed put in it.
+ * @return mixed What a template receives.
+ */
+function preparedFieldQuietly(string $field, mixed $value): mixed
+{
+    set_error_handler(static fn (): bool => true);
+
+    try {
+        return preparedField($field, $value);
+    } finally {
+        restore_error_handler();
+    }
+}
+
+it('unwraps a table cell or row that has no table around it', function (string $fragment): void {
+    expect(preparedFieldQuietly('description', $fragment))->toBe('cell');
+})->with(['a cell' => '<td>cell</td>', 'a row' => '<tr><td>cell</td></tr>']);
+
+it('keeps a table, adding the body its rows need', function (): void {
+    expect(preparedField('description', '<table><tbody><tr><td>c</td></tr></tbody></table>'))
+        ->toBe('<table><tbody><tr><td>c</td></tr></tbody></table>')
+        ->and(preparedField('description', '<table><caption>k</caption><tr><th>h</th></tr></table>'))
+        ->toBe('<table><caption>k</caption><tbody><tr><th>h</th></tr></tbody></table>');
+});
+
+it('keeps every level of deeply nested markup inside the limit', function (): void {
+    $nested = str_repeat('<div>', 5_000).'x'.str_repeat('</div>', 5_000);
+
+    expect($nested)->toHaveLength(55_001)
+        ->and(preparedField('description', $nested))->toBe($nested);
+});
