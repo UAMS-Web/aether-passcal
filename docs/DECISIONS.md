@@ -10,7 +10,7 @@ See the [`design-decision-forks`](../.claude/rules/design-decision-forks.md) rul
 
 ## How to add an entry
 
-Oldest first, one entry per closed decision, so **a new entry is appended to the end of the file**. Keep it terse; the issue carries the depth. Each entry is preceded by exactly one blank line, which `scripts/check-decision-log-order.mjs` enforces along with the date order. The file is marked `merge=union` in `.gitattributes`, so two branches that each append an entry merge without a conflict.
+Oldest first, one entry per closed decision, so **a new entry is appended to the end of the file**. Keep it terse; the issue carries the depth. Each entry is preceded by exactly one blank line, which `.claude/skills/decision-log/scripts/check-decision-log-order.mjs` enforces along with the date order. The file is marked `merge=union` in `.gitattributes`, so two branches that each append an entry merge without a conflict.
 
 ```markdown
 ## YYYY-MM-DD: <short decision title> (<#issue or area>)
@@ -65,3 +65,23 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Narrowing the `@pest-mutate-ignore` marker on `$vite`: it keeps a build, a job and npm dependencies for empty files.
 
 **Companion.** `UAMS-Web/aether-passcal#8`.
+
+## 2026-12-14: The `statamic/cms` floor is `^6.43.2` (#58)
+
+**Decision.** `composer.json` requires `statamic/cms` `^6.43.2`, as every UAMS-Web repository does.
+
+**Why.** The version in use is on the 6.43 or later line, so the older releases the constraint allowed were not tested.
+
+**Rejected.** Keeping `^6.35`: it promises releases nothing runs against.
+
+**Companion.** `UAMS-Web/aether-passcal#58`.
+
+## 2026-12-14: CI runs `pest` on Windows as well as Linux (#65)
+
+**Decision.** The `pest` job has a Windows leg (`windows-jobs: pest`). Every other job runs on Linux alone, and no job runs on macOS.
+
+**Why.** #65 and #67 record the choice without its reasoning. The facts put to it: the add-on is developed on Windows and macOS, and parallel test workers can collide on files on Windows (#56).
+
+**Rejected.** No Windows or macOS leg, which was the state before. A Windows leg for `mutate-ignore` as well. Windows and macOS legs (`all-platform-jobs`).
+
+**Companion.** `UAMS-Web/aether-passcal#65`; built in `UAMS-Web/aether-passcal#67`.

@@ -1,6 +1,11 @@
 #!/usr/bin/env node
 // Fails the build when a durable record carries an emoji code point.
 //
+// WHY THIS COPY IS KEPT (#60). The synced `check-no-emoji.mjs` in the `writing-comments` skill does not
+// sweep `.github/`, and its class lacks U+2139, U+203C, U+2049 and U+3030. Both run, in `composer ci` and
+// in CI: the synced copy in the chain's `no-emoji` job, this one in the `scripts` job.
+// Remove this copy when the sync delivers the fix for UAMS-Web/uams-claude-skills#1217.
+//
 // Enforces .claude/rules/no-emoji-in-durable-records.md, which was documented
 // and unenforced: no job in the CI chain looked for a glyph, so the corpus
 // could drift out of compliance with nothing reporting it (UAMS-Web/uams-statamic-archive#2234).
