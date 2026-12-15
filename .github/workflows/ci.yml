@@ -51,9 +51,10 @@ on:
   schedule:
     - cron: '17 6 * * *'
 
-# A new push to a pull request cancels that pull request's stale run.
+# A new push to a pull request cancels that pull request's stale run. Every other run is grouped by
+# commit, so a later push to `main` cannot cancel a run still pending there.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -66,8 +67,13 @@ jobs:
     # Budget kill-switch: see the RUN_REMOTE_CI note in the header.
     if: vars.RUN_REMOTE_CI != 'false'
     with:
-      linux-only: true
+      # `linux-only` stays at its default, `true`, so every job runs on Linux alone, except `pest`,
+      # which also runs on Windows: the add-on is developed on Windows and macOS, and parallel
+      # workers can collide on files there in ways Linux does not show (#65). No macOS leg.
+      windows-jobs: pest
       mutate-paths: src
+      # The `changed-tests` job runs these suites' changed files against the base; neither needs a host.
+      changed-tests-paths: tests/Unit tests/Integration
 
   # Not in the chain: the repository's decision log has an order a person can break by hand.
   decision-log:
@@ -84,7 +90,7 @@ jobs:
           node-version: '22'
 
       # Fails, naming the two entries, when docs/DECISIONS.md is out of order.
-      - run: node scripts/check-decision-log-order.mjs
+      - run: node .claude/skills/decision-log/scripts/check-decision-log-order.mjs
 
 
   audit:
@@ -127,6 +133,31 @@ jobs:
 
       - run: npm ci
       - run: npm run test:scripts
+
+      # The chain's `no-emoji` job runs the synced check, which does not sweep `.github/`. See the
+      # header of the script.
+      - run: node scripts/check-no-emoji.mjs
+
+  # The `spell-check` skill's job. It needs no PHP, so it stands beside the chain.
+  spell:
+    name: Spell check
+    runs-on: ubuntu-latest
+    # Budget kill-switch: see the RUN_REMOTE_CI note in the header.
+    if: vars.RUN_REMOTE_CI != 'false'
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      # See the `scripts` job: `npm ci` refuses to run under the npm that Node 22 bundles.
+      - name: Pin npm to the engines floor
+        run: npm install -g npm@^11.10.0
+
+      - run: npm ci
+      - run: npm run spell
 
   parallel-safe:
     name: Parallel-safe tests (no shared state)
@@ -202,7 +233,7 @@ jobs:
   # otherwise fail on those skips and block every merge, where the switch means "nothing ran".
   ci:
     name: CI
-    needs: [checks, decision-log, audit, scripts, parallel-safe, compatibility-lowest, compatibility-php85]
+    needs: [checks, decision-log, audit, scripts, spell, parallel-safe, compatibility-lowest, compatibility-php85]
     if: always() && vars.RUN_REMOTE_CI != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 5

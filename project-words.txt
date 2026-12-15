@@ -114,6 +114,7 @@ CURLOPT
 Customizer
 cutline
 cutover
+cweagans
 dashicon
 dashicons
 dataless
@@ -174,6 +175,7 @@ firstname
 flexbox
 Floatval
 flyingpress
+flysystem
 formset
 fpage
 FQCN
@@ -381,6 +383,7 @@ ORCID
 orderedlist
 Organizationsite
 Packagist
+paratest
 PARSEHUGE
 passcal
 passfail
@@ -398,6 +401,7 @@ pcre
 pecl
 perfile
 personname
+pestphp
 peststan
 pgrep
 phar
@@ -507,6 +511,7 @@ settingsscreen
 sfwd
 shapetype
 Shivam
+shivammathur
 shopt
 shortpixel
 showinfo
@@ -527,6 +532,7 @@ spreadsheetml
 sprintf
 sslverify
 SSTI
+stache
 startswith
 Statamic
 stati
@@ -566,6 +572,7 @@ Telehealth
 telemed
 telemedicine
 termmeta
+testbench
 TESTDATA
 testkit
 Texstyle
@@ -591,6 +598,7 @@ uamshealth
 uamshealthmu
 uamsnow
 uamspeople
+uamswp
 uamswppusher
 uasys
 ueberdosis
@@ -606,6 +614,7 @@ unfollowable
 ungated
 unibyte
 unioned
+uniqid
 Unkeyable
 unloadable
 unorderedlist
@@ -652,6 +661,7 @@ viewports
 virtualkeyboardpolicy
 vite
 Vites
+vitest
 waitpid
 wakeup
 wardteams
