@@ -12,7 +12,7 @@ PassCal events on UAMS Statamic sites through a server-rendered tag. [PassCal](h
 Check the [requirements](#requirements) first, then:
 
 ```bash
-composer require uams-web/aether-passcal:^0.1
+composer require uams-web/aether-passcal:^0.2
 ```
 
 The service provider is discovered through `extra.laravel.providers`. To publish the configuration file:
