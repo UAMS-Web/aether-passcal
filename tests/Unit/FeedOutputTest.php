@@ -171,6 +171,42 @@ it('keeps a table, adding the body its rows need', function (): void {
         ->toBe('<table><caption>k</caption><tbody><tr><th>h</th></tr></tbody></table>');
 });
 
+it('drops an image candidate whose address ends with a comma once rebuilt', function (): void {
+    // The empty port is dropped, which would leave the comma to turn the descriptor into another address
+    expect(preparedField('description', '<img src="/a.jpg" srcset="https://x.test,: 1x">'))->toBe('<img src="/a.jpg" />')
+        ->and(preparedField('description', '<img src="/a.jpg" srcset="https://x.test,: 1x, https://y.test/b 2x">'))
+        ->toBe('<img src="/a.jpg" srcset="https://y.test/b 2x" />')
+        ->and(preparedField('description', '<img src="/a.jpg" srcset="https://x.test/a.jpg 1x, https://x.test/b.jpg 2x">'))
+        ->toBe('<img src="/a.jpg" srcset="https://x.test/a.jpg 1x, https://x.test/b.jpg 2x" />');
+});
+
+it('drops an image candidate that is not a web address', function (): void {
+    expect(preparedField('description', '<img src="/a.jpg" srcset="javascript:alert(1) 1x, https://y.test/b 2x">'))
+        ->toBe('<img src="/a.jpg" srcset="https://y.test/b 2x" />');
+});
+
+it('removes vector graphics with their link attributes and animations', function (string $svg): void {
+    expect(preparedField('description', $svg))->toBe('');
+})->with([
+    'a script link' => '<svg><a xlink:href="javascript:alert(1)"><text>t</text></a></svg>',
+    'an animation that sets a link' => '<svg><a href="https://x.test"><animate attributeName="href" to="javascript:alert(1)"/></a></svg>',
+    'a set that sets a link' => '<svg><set attributeName="xlink:href" to="javascript:alert(1)"/></svg>',
+]);
+
+it('removes a blocked element wherever it sits, including inside a table', function (string $markup): void {
+    expect(preparedField('description', $markup))->toBe('<table><tbody><tr><td>ok</td></tr></tbody></table>');
+})->with([
+    'a script' => '<table><tr><td><script>alert(1)</script>ok</td></tr></table>',
+    'a frame' => '<table><tr><td><iframe src="https://e.test"></iframe>ok</td></tr></table>',
+]);
+
+it('does not grow markup with unclosed formatting elements before each block', function (): void {
+    $input = str_repeat('<b><p>', 2_000);
+
+    // Each block used to reopen every formatting element before it, so the output grew with the square of the input
+    expect(preparedField('description', $input))->toBeString()->toHaveLength(28_000);
+});
+
 it('keeps every level of deeply nested markup inside the limit', function (): void {
     $nested = str_repeat('<div>', 5_000).'x'.str_repeat('</div>', 5_000);
 
