@@ -74,6 +74,9 @@ jobs:
       mutate-paths: src
       # The `changed-tests` job runs these suites' changed files against the base; neither needs a host.
       changed-tests-paths: tests/Unit tests/Integration
+      # Raises `statamic/cms` to the newest version the constraint allows, in the runner only, then runs `composer stan` and `composer test`.
+      # The lock stays held at 6.43.x; this leg is how a newer release is seen before a host adopts it (#94).
+      compatibility-highest: true
 
   # Not in the chain: the repository's decision log has an order a person can break by hand.
   decision-log:
